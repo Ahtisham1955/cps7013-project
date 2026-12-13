@@ -2,6 +2,7 @@
 
 The regression is explanatory: it describes associations in this sample. It is
 not trained or evaluated as a house-price prediction model.
+Set up project structure and define analytical objectives
 """
 from __future__ import annotations
 

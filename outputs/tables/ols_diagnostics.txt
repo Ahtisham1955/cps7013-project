@@ -1,0 +1,33 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:         Q("SalePrice")   R-squared:                       0.771
+Model:                            OLS   Adj. R-squared:                  0.771
+Method:                 Least Squares   F-statistic:                     1021.
+Date:                Sun, 13 Dec 2026   Prob (F-statistic):               0.00
+Time:                        00:07:34   Log-Likelihood:                -35050.
+No. Observations:                2928   AIC:                         7.011e+04
+Df Residuals:                    2923   BIC:                         7.014e+04
+Df Model:                           4                                         
+Covariance Type:                  HC3                                         
+==========================================================================================
+                             coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------------
+Intercept              -6.456e+04   6265.541    -10.305      0.000   -7.68e+04   -5.23e+04
+Q("Gr Liv Area")          59.2484      4.414     13.423      0.000      50.597      67.899
+Q("Overall Qual")       2.382e+04    883.369     26.963      0.000    2.21e+04    2.56e+04
+Q("House Age at Sale")  -382.5436     29.858    -12.812      0.000    -441.065    -324.023
+Q("Garage Cars")        1.437e+04   1483.302      9.687      0.000    1.15e+04    1.73e+04
+==============================================================================
+Omnibus:                      866.079   Durbin-Watson:                   1.485
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):            16863.963
+Skew:                           0.908   Prob(JB):                         0.00
+Kurtosis:                      14.616   Cond. No.                     1.05e+04
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+[2] The condition number is large, 1.05e+04. This might indicate that there are
+strong multicollinearity or other numerical problems.
+
+Interpretation caution: explanatory in-sample association only; not a prediction model.
+Breusch–Pagan LM=430.3383, p=7.72716e-92; HC3 standard errors are reported.

@@ -1,0 +1,145 @@
+# CPS7013 Data Analytics and Visualisation
+
+## Project overview
+
+This project analyses residential property sales recorded in Ames, Iowa, between 2006 and 2010. It examines sale price distributions and associations with property characteristics using descriptive statistics, hypothesis testing, correlation, explanatory regression, and visualisation. The regression is used to explain associations in the observed data; the project does not train or evaluate a predictive model.
+
+The supplied dataset contains 2,930 sales and 82 documented fields. Its source, documentation, and limitations are described in [`data/README.md`](data/README.md).
+
+## Analytical questions
+
+1. What are the main characteristics and distribution of sale prices?
+2. How is above-ground living area associated with sale price?
+3. Do mean sale prices differ between properties rated 7–8 and those rated 4–5 for overall quality?
+4. How are living area, overall quality, age at sale, and garage capacity jointly associated with sale price?
+
+## Requirements
+
+- Python 3.10 or later
+- The packages listed in `requirements.txt`
+
+Check the installed version before setup with `python3 --version` on macOS/Linux or `py --version` on Windows.
+
+## Setup
+
+Run the commands from the project root directory. Create and activate a virtual environment, then install the dependencies.
+
+### macOS or Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### Windows PowerShell
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### Windows Command Prompt
+
+```bat
+py -3 -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+## Run the analysis
+
+With the virtual environment active and the terminal at the project root, run the full workflow:
+
+```bash
+python -m src.run_analysis
+```
+
+The command reads `data/raw/ames_housing.csv`, leaves it unchanged, and writes the cleaned data and analysis results to `data/processed/` and `outputs/`.
+
+## Run the notebooks
+
+The notebooks are in `notebooks/`. Run them from top to bottom in this order:
+
+1. `01_problem_and_plan.ipynb`
+2. `02_data_preparation.ipynb`
+3. `03_exploratory_analysis.ipynb`
+4. `04_statistical_analysis.ipynb`
+5. `05_visualisation_dashboard.ipynb`
+6. `06_evaluation_and_findings.ipynb`
+
+Notebook 02 creates the cleaned dataset required by notebooks 03–06. Notebook 06 refreshes the generated results and figures.
+
+## Results summary
+
+The generated analysis results are:
+
+- **Living area and sale price:** Spearman ρ = 0.723 (bootstrap 95% CI 0.702–0.743; n = 2,930; p < .001), a strong positive association.
+- **Quality groups:** homes scored 7–8 sold for an average of about **$100,575 more** than homes scored 4–5 (Welch 95% CI $96,357–$104,793; p = 7.30 × 10⁻²⁸⁷; Hedges g = 2.15).
+- **Explanatory regression:** R² = 0.771 (adjusted R² = 0.771; n = 2,928), with HC3 robust standard errors. The Breusch–Pagan test indicates non-constant residual variance (p = 7.73 × 10⁻⁹²). One record with negative age at sale is excluded from this regression only.
+
+These results describe associations in historical Ames sales and do not establish causes. The generated tables are in `outputs/tables/`; the concise run-generated summary is `outputs/tables/findings_snapshot.md`.
+
+## Use with an editor or notebook application
+
+### Visual Studio Code
+
+1. Open the project root folder in VS Code.
+2. Open the Command Palette and select **Python: Select Interpreter**.
+3. Choose the interpreter in `.venv` (`.venv/bin/python` on macOS/Linux or `.venv\Scripts\python.exe` on Windows).
+4. Open a notebook and select the same `.venv` environment as its kernel.
+5. Run the notebook cells in order, or use the integrated terminal to run `python -m src.run_analysis`.
+
+Install the Microsoft Python and Jupyter extensions in VS Code if they are not already available.
+
+### Antigravity
+
+Open the project root folder. Select the Python interpreter in `.venv`, then run the command above in the integrated terminal or open the notebooks and select the same environment as the kernel.
+
+### JupyterLab or Jupyter Notebook
+
+Activate `.venv`, change to the project root directory, and start either application:
+
+```bash
+jupyter lab
+```
+
+or
+
+```bash
+jupyter notebook
+```
+
+Open the `notebooks/` directory and run the notebooks in numerical order. Since Jupyter is installed in `.venv`, use its Python kernel for the project.
+
+## Generated files
+
+- `data/processed/ames_housing_clean.csv` — cleaned analysis dataset
+- `outputs/tables/` — data-quality audits, descriptive summaries, and statistical results
+- `outputs/figures/` — static charts
+- `outputs/interactive/ames_housing_explorer.html` — interactive visualisation
+
+## Project structure
+
+```text
+data/raw/          Supplied source dataset
+data/processed/    Cleaned dataset generated by the analysis
+notebooks/         Analysis notebooks, stages 1–7
+src/               Analysis functions, paths, and command line runner
+outputs/figures/   Static charts
+outputs/tables/    Tables and analysis results
+outputs/interactive/ Interactive visualisation
+report/            Location for report working files
+```
+
+## Data limitations
+
+The data cover one city and a historical period, include sold properties only, and contain nominal prices that are not adjusted for inflation. Associations do not show causation and should not be generalized automatically to other housing markets. One record has a recorded build year after its sale year; it remains in the general analysis and is excluded only from the age-at-sale regression.
+
+## Assessment submission
+
+Upload the report as a separate PDF file. Put the notebooks, Python files, dataset, and results in the software artefact ZIP. Complete the cover sheet and submit it as required by your module.

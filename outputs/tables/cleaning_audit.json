@@ -1,0 +1,64 @@
+{
+  "raw_path": "/Users/raeesahmed/Desktop/cps7013-project/data/raw/ames_housing.csv",
+  "before": {
+    "rows": 2930,
+    "columns": 83,
+    "missing_cells": 15749
+  },
+  "after": {
+    "rows": 2930,
+    "columns": 80,
+    "missing_cells": 15749
+  },
+  "changes": [
+    "Dropped the blank-named CSV export index.",
+    "Trimmed leading and trailing whitespace from categorical text values.",
+    "Represented blank cells as missing values; structural absence is not silently imputed.",
+    "Removed exact duplicate rows only, if any were present.",
+    "Removed rows with missing SalePrice only, if any were present; no price or area outliers were removed.",
+    "Omitted Order and PID from the analysis-ready copy; identifiers remain only in the untouched raw file.",
+    "Kept records with Year Built after Yr Sold for general analysis; excluded such rows only from the age-at-sale regression term."
+  ],
+  "exact_duplicate_rows": 0,
+  "duplicate_order_ids": 0,
+  "duplicate_property_ids": 0,
+  "missing_outcome_rows": 0,
+  "consistency_checks": {
+    "year_built_after_sale": 1,
+    "negative_saleprice": 0,
+    "negative_gr_liv_area": 0,
+    "negative_lot_area": 0,
+    "negative_garage_area": 0,
+    "negative_total_bsmt_sf": 0
+  },
+  "missing_by_column": {
+    "Lot Frontage": 490,
+    "Alley": 2732,
+    "Mas Vnr Type": 1775,
+    "Mas Vnr Area": 23,
+    "Bsmt Qual": 80,
+    "Bsmt Cond": 80,
+    "Bsmt Exposure": 83,
+    "BsmtFin Type 1": 80,
+    "BsmtFin SF 1": 1,
+    "BsmtFin Type 2": 81,
+    "BsmtFin SF 2": 1,
+    "Bsmt Unf SF": 1,
+    "Total Bsmt SF": 1,
+    "Electrical": 1,
+    "Bsmt Full Bath": 2,
+    "Bsmt Half Bath": 2,
+    "Fireplace Qu": 1422,
+    "Garage Type": 157,
+    "Garage Yr Blt": 159,
+    "Garage Finish": 159,
+    "Garage Cars": 1,
+    "Garage Area": 1,
+    "Garage Qual": 159,
+    "Garage Cond": 159,
+    "Pool QC": 2917,
+    "Fence": 2358,
+    "Misc Feature": 2824
+  },
+  "interpretation": "Ames documentation uses missing entries in several amenity fields to mean the feature is absent. This workflow preserves those blanks rather than globally imputing or recoding them. Missing numeric values remain missing and are handled by complete-case selection per method."
+}
